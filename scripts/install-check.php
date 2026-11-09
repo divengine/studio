@@ -18,6 +18,12 @@ $checks = [];
 $change_list = \Drupal::entityDefinitionUpdateManager()->getChangeList();
 $checks['no pending entity or field definition updates' . ($change_list ? ' (' . implode(', ', array_keys($change_list)) . ')' : '')] = $change_list === [];
 
+// Knowledge articles are filtered by Development through node grants: the
+// grants are built, and core's default grant, which lets everyone list every
+// published node, is gone.
+$default_grant = (bool) \Drupal::database()->select('node_access', 'na')->condition('nid', 0)->condition('grant_view', 0, '>')->countQuery()->execute()->fetchField();
+$checks['node access grants are built (no default grant, no rebuild pending)'] = !$default_grant && !\Drupal::service(\Drupal\node\NodeAccessRebuild::class)->needsRebuild();
+
 $theme = \Drupal::config('system.theme');
 $checks['default theme is divengine_studio_theme'] = $theme->get('default') === 'divengine_studio_theme';
 $checks['administration theme is gin'] = $theme->get('admin') === 'gin';

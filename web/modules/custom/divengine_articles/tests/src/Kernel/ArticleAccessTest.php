@@ -13,6 +13,7 @@ use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\file\Entity\File;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\node\Entity\Node;
+use Drupal\node\NodeAccessRebuild;
 use Drupal\node\NodeInterface;
 use Drupal\Tests\user\Traits\UserCreationTrait;
 use Drupal\user\UserInterface;
@@ -128,6 +129,41 @@ class ArticleAccessTest extends KernelTestBase {
     } while ($sandbox['#finished'] < 1);
     $this->assertReaches($this->beta_member, [$guide, $chapter, $section], []);
     $this->assertReaches($this->alpha_member, [], [$guide, $chapter, $section]);
+  }
+
+  public function testUpdateBuildsGrantsLeftUnbuiltAtInstallation(): void {
+    $guide = $this->article('Guide', ['kb_development' => $this->alpha->id()]);
+    // What installation left: core's default grant and a pending rebuild.
+    $this->container->get('node.grant_storage')->writeDefault();
+    $rebuild = $this->container->get(NodeAccessRebuild::class);
+    $rebuild->setNeedsRebuild();
+    $this->nextRequest();
+    $this->setCurrentUser($this->beta_member);
+    $listed = $this->container->get('entity_type.manager')->getStorage('node')->getQuery()->accessCheck(TRUE)->execute();
+    $this->assertContains((int) $guide->id(), array_map('intval', $listed), 'The default grant lists every published node.');
+
+    $this->container->get('module_handler')->loadInclude('divengine_articles', 'php', 'divengine_articles.post_update');
+    // More nodes than one batch, and an interruption after the first one.
+    $more = [];
+    for ($i = 0; $i < 60; $i++) {
+      $more[] = $this->article("Page $i", ['kb_development' => $this->alpha->id()]);
+    }
+    $sandbox = [];
+    divengine_articles_post_update_build_node_access($sandbox);
+    $this->assertLessThan(1, $sandbox['#finished']);
+    $this->assertTrue($rebuild->needsRebuild(), 'Interrupted: the rebuild stays pending.');
+    // Interrupted: nothing is listed without grants.
+    $this->assertReaches($this->beta_member, [], [$guide, end($more)]);
+    // The next updatedb starts again and finishes.
+    $sandbox = [];
+    do {
+      divengine_articles_post_update_build_node_access($sandbox);
+    } while ($sandbox['#finished'] < 1);
+    $this->assertFalse($rebuild->needsRebuild());
+    $this->assertReaches($this->beta_member, [], [$guide, $more[0], end($more)]);
+    $this->assertReaches($this->alpha_member, [$guide, $more[0], end($more)], []);
+    $sandbox = [];
+    $this->assertSame('Content access permissions were already built.', divengine_articles_post_update_build_node_access($sandbox));
   }
 
   public function testDiscussionFilesFollowTheArticle(): void {
