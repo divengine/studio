@@ -43,7 +43,6 @@ class KnowledgeAccessHttpTest extends BrowserTestBase {
       'name' => 'References',
       'filters' => ['divengine_record_references' => ['status' => TRUE]],
     ])->save();
-    node_access_rebuild();
   }
 
   public function testMembershipAndReferences(): void {

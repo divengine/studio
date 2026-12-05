@@ -146,6 +146,11 @@ is planned as `0.1.0-alpha1`, with its functional scope frozen to what is listed
 - Drupal core updated from 11.4.10 to 11.4.12, which brings the Symfony 7.4.23 security
   updates (among them symfony/http-foundation, http-kernel, routing, serializer, validator
   and yaml) and masterminds/html5 2.12.0.
+- Knowledge article grants are built when the module is installed, also by the recipes and
+  the installation profile, and `drush updatedb` builds them on sites installed before:
+  until then, node listings were not filtered by Development. After the update,
+  unpublished nodes no longer appear in node listings for people without the bypass
+  permission, as with any node access module (GHSA-hmqr-h8vm-v438).
 
 ### Upgrade notes
 
