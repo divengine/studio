@@ -146,6 +146,13 @@ is planned as `0.1.0-alpha1`, with its functional scope frozen to what is listed
 - Drupal core updated from 11.4.10 to 11.4.12, which brings the Symfony 7.4.23 security
   updates (among them symfony/http-foundation, http-kernel, routing, serializer, validator
   and yaml) and masterminds/html5 2.12.0.
+- Drupal core updated from 11.4.12 to 11.4.14 for SA-CORE-2026-017 (remote code execution
+  through the installer), SA-CORE-2026-018 (gadget chain) and SA-CORE-2026-019 (site
+  takeover through the installer). Twig and twig/html-extra are updated to 3.31.1, and
+  symfony/http-foundation, http-kernel, mailer, mime, routing and serializer to 7.4.24 or
+  later, for their November 2026 advisories. Run `drush updatedb`: core 11.4.14 has an
+  update that fixes sites left in an incomplete installation state. The Drupal Security
+  Team also recommends securing the installer on every site, as its advisories describe.
 - Knowledge article grants are built when the module is installed, also by the recipes and
   the installation profile, and `drush updatedb` builds them on sites installed before:
   until then, node listings were not filtered by Development. After the update,
