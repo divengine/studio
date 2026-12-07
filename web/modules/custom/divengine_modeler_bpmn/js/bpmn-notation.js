@@ -1,6 +1,7 @@
 /**
  * @file
- * BPMN notation for the Divengine modeler, on the vendored bpmn-js modeler.
+ * BPMN notation for the Divengine modeler, on the bpmn-js modeler, which is
+ * installed separately from Studio (docs/engines.md).
  *
  * Element links are stored on the element as divengine:entity and
  * divengine:label extension attributes (ADR-0005).
@@ -96,6 +97,12 @@
     }
   }
 
+  function requireEngine() {
+    if (typeof BpmnJS !== 'function') {
+      throw new Error(Drupal.t('The BPMN engine is not installed on this site, so BPMN diagrams cannot be edited or rendered. An administrator can install it; see the status report.'));
+    }
+  }
+
   Drupal.divengineModeler.registerNotation('bpmn', {
     async mount(container, context) {
       let modeler = null;
@@ -110,6 +117,7 @@
           : { 'divengine:entity': choice.entity, 'divengine:label': choice.label });
       };
 
+      requireEngine();
       modeler = new BpmnJS({
         container,
         additionalModules: [linkModule],
@@ -172,6 +180,7 @@
     },
 
     async renderPreview({ source }) {
+      requireEngine();
       const container = document.createElement('div');
       container.style.cssText = 'position:fixed;left:-10000px;top:0;width:1200px;height:800px;';
       document.body.append(container);

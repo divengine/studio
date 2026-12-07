@@ -25,3 +25,8 @@ services:
   divengine_modeler.backlinks:
     class: Drupal\divengine_modeler\DiagramBacklinks
     arguments: ['@divengine_modeler.link_index', '@entity_type.manager', '@current_user']
+
+  Drupal\divengine_modeler\Engine\Engines:
+    arguments: ['%app.root%']
+  divengine_modeler.engines:
+    alias: Drupal\divengine_modeler\Engine\Engines

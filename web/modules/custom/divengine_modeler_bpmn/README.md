@@ -1,7 +1,9 @@
 # Divengine Modeler: BPMN
 
-BPMN 2.0 process diagrams on the Divengine modeler platform, edited with the vendored
-bpmn-js modeler (see `js/vendor/bpmn-js/PROVENANCE.md`).
+BPMN 2.0 process diagrams on the Divengine modeler platform, edited with the bpmn-js
+modeler. bpmn-js is not part of Studio: install it with `php scripts/install-engines.php
+bpmn-js` (see `docs/engines.md`). Without it, stored previews are shown but diagrams
+cannot be edited, and the status report says so.
 
 - Diagram type `bpmn`; notation plugin `bpmn` (canvas, XML, `.bpmn`).
 - Validation: well-formed XML without DTDs, `bpmn:definitions` root, 1 MB limit.

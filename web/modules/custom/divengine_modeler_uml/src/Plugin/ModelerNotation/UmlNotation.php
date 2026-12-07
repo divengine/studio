@@ -10,7 +10,8 @@ use Drupal\divengine_modeler\Entity\DiagramInterface;
 use Drupal\divengine_modeler\ModelerNotationBase;
 
 /**
- * UML in PlantUML text, rendered in the browser by @plantuml/core.
+ * UML in PlantUML text, rendered in the browser by @plantuml/core, which is
+ * installed separately from Studio (docs/engines.md).
  *
  * The rendered SVG is regenerated on every change, so element links are
  * bindings stored next to the source, keyed by a semantic key computed from
@@ -109,9 +110,12 @@ UML;
   }
 
   public function clientSettings(DiagramInterface $diagram): array {
-    $module = \Drupal::service('extension.list.module')->getPath('divengine_modeler_uml');
+    // The engine is installed separately (docs/engines.md). Without it the
+    // client reports that UML diagrams cannot be rendered on this site.
+    $engines = \Drupal::service('divengine_modeler.engines');
+    $path = $engines->rootRelativePath('plantuml', 'plantuml.js');
     return [
-      'engineUrl' => \Drupal::service('file_url_generator')->generateString($module . '/js/vendor/plantuml/plantuml.js') . '?v=1.2026.8',
+      'engineUrl' => $path ? \Drupal::service('file_url_generator')->generateString($path) . '?v=' . $engines->version('plantuml') : NULL,
       'maxSourceBytes' => static::MAX_SOURCE_BYTES,
     ];
   }

@@ -245,6 +245,10 @@ jobs:
           node-version: lts/*
           cache: npm
           cache-dependency-path: web/modules/custom/*/tests/js/package-lock.json
+      # PlantUML and bpmn-js are not part of the repository (docs/engines.md):
+      # install them, verified, the way a site operator does.
+      - name: Install the diagram engines
+        run: php scripts/install-engines.php
       - name: JavaScript tests
         run: |
           status=0

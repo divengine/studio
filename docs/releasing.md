@@ -155,10 +155,12 @@ issue; a failed step stops the release.
 9. **License notices.** `LICENSE` and `THIRD-PARTY-NOTICES.md` are present. Every
    vendored library under `web/modules/custom/*/js/vendor/` has its license file and a
    `PROVENANCE.md` matching the shipped version, and its files are byte-identical to
-   the upstream package named there. No entry of `THIRD-PARTY-NOTICES.md` is
-   **Not determined** or incompatible with GPL-3.0-or-later; such an entry stops the
-   release until the maintainer decides it. `composer licenses --no-dev` is compared
-   with the notices.
+   the upstream package named there. No library distributed in the repository is
+   **Not determined** or incompatible with GPL-3.0-or-later in `THIRD-PARTY-NOTICES.md`;
+   such an entry stops the release until the maintainer decides it. Engines that are not
+   distributed (`docs/engines.md`) are listed as such, `php scripts/install-engines.php`
+   followed by `--check` passes on a clean checkout, and the JavaScript tests pass with
+   them installed. `composer licenses --no-dev` is compared with the notices.
 10. **Documentation.** README requirements and installation and update steps match what
     was tested. The **Unreleased** section of `CHANGELOG.md` becomes the release section,
     with upgrade notes and known limitations.

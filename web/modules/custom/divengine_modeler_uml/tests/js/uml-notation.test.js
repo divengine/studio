@@ -1,4 +1,5 @@
-// Renders PlantUML sources with the vendored engine and checks the semantic
+// Renders PlantUML sources with the separately installed engine (run
+// `php scripts/install-engines.php plantuml` first) and checks the semantic
 // keys, the exported SVG and the source checks of uml-notation.js.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 
 const moduleDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const engineDir = path.resolve(process.env.STUDIO_ENGINES_DIR || path.resolve(moduleDir, '../../../libraries'), 'plantuml');
 const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'http://localhost/' });
 for (const name of ['document', 'DOMParser', 'XMLSerializer', 'Node', 'Element', 'SVGElement', 'HTMLElement']) {
   globalThis[name] = dom.window[name];
@@ -24,7 +26,7 @@ dom.window.HTMLCanvasElement.prototype.getContext = () => ({
   measureText: (text) => ({ width: text.length * 7, actualBoundingBoxAscent: 10, actualBoundingBoxDescent: 3 }),
 });
 
-vm.runInThisContext(fs.readFileSync(`${moduleDir}/js/vendor/plantuml/viz-global.js`, 'utf8'));
+vm.runInThisContext(fs.readFileSync(`${engineDir}/viz-global.js`, 'utf8'));
 const notations = {};
 globalThis.Drupal = {
   t: (text, args = {}) => text.replace(/[@%!]\w+/g, (token) => args[token] ?? token),
@@ -34,7 +36,7 @@ new vm.Script(fs.readFileSync(`${moduleDir}/js/uml-notation.js`, 'utf8'), {
   importModuleDynamically: vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER,
 }).runInThisContext();
 
-const settings = { engineUrl: `file://${moduleDir}/js/vendor/plantuml/plantuml.js`, maxSourceBytes: 1000000 };
+const settings = { engineUrl: `file://${engineDir}/plantuml.js`, maxSourceBytes: 1000000 };
 const { semanticElements } = globalThis.Drupal.divengineModelerUml;
 
 // The engine logs its progress; keep the test output readable.
@@ -64,6 +66,10 @@ test('exported SVG is well-formed and marks only linked elements', async () => {
   assert.equal(svg.match(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g).length, 1);
   assert.deepEqual([...svg.matchAll(/data-divengine-element="([^"]+)"/g)].map((match) => match[1]), ['entity:A']);
   assert.ok(!svg.includes('data-divengine-key'));
+});
+
+test('a site without the engine reports it instead of rendering', async () => {
+  await assert.rejects(notations.uml.renderPreview({ source: '@startuml\nclass A\n@enduml', bindings: {}, settings: { ...settings, engineUrl: null } }), /PlantUML engine is not installed/);
 });
 
 test('engine errors are reported, not exported', async () => {

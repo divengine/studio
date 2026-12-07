@@ -16,8 +16,8 @@ This repository only tracks Divengine's own code. Drupal core, contributed modul
 | `web/modules/custom/divengine_knowledge` | Knowledge configuration |
 | `web/modules/custom/divengine_traceability` | Trace links between artifacts, diagrams and content |
 | `web/modules/custom/divengine_modeler` | Diagram platform: diagram entity, notation plugins, safe previews, element links |
-| `web/modules/custom/divengine_modeler_bpmn` | BPMN 2.0 notation (bpmn-js) |
-| `web/modules/custom/divengine_modeler_uml` | UML notation (PlantUML in the browser, CodeMirror) |
+| `web/modules/custom/divengine_modeler_bpmn` | BPMN 2.0 notation (bpmn-js, installed separately: [docs/engines.md](docs/engines.md)) |
+| `web/modules/custom/divengine_modeler_uml` | UML notation (PlantUML in the browser, installed separately: [docs/engines.md](docs/engines.md); CodeMirror) |
 | `web/modules/custom/divengine_diagram_embed` | Diagrams in formatted text: CKEditor 5 button, `<drupal-diagram>` filter, usage |
 | `web/modules/custom/divengine_process` | Unified Process: Developments with phases, iterations and milestones, business and system model, activities, work products, change requests, traces, readiness, baselines, My work |
 | `web/modules/custom/divengine_qa` | Test management: plans, suites, cases, steps, runs with frozen snapshots, results, corrections, evidence, QA Issues, dashboard, reports; verification of process records (ADR-0008) |
@@ -70,6 +70,13 @@ Divengine Studio is a complete distribution: install it as it is, then customize
 
    ```bash
    composer install
+   ```
+
+   For UML and BPMN diagrams, also install their engines, which Studio does not include
+   (see [docs/engines.md](docs/engines.md), including their licenses):
+
+   ```bash
+   php scripts/install-engines.php
    ```
 
 2. Create an empty PostgreSQL database and enable `pg_trgm` in it:
@@ -147,6 +154,7 @@ imports the configuration that new features bring and keeps what the site alread
 
 ```bash
 composer install
+php scripts/install-engines.php            # if UML or BPMN diagrams are used
 vendor/bin/drush updatedb --yes
 vendor/bin/drush recipe $PWD/recipes/divengine_studio_base
 vendor/bin/drush recipe $PWD/recipes/divengine_studio_mcp   # if MCP is installed

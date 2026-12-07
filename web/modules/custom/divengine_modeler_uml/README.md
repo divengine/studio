@@ -1,8 +1,11 @@
 # Divengine Modeler: UML
 
-UML diagrams written in PlantUML, rendered entirely in the browser by the vendored
-`@plantuml/core` engine (no server, no Java), with a CodeMirror 6 editor. See
-`js/vendor/plantuml/PROVENANCE.md` and `js/vendor/codemirror/PROVENANCE.md`.
+UML diagrams written in PlantUML, rendered entirely in the browser by the
+`@plantuml/core` engine (no server, no Java), with a CodeMirror 6 editor (see
+`js/vendor/codemirror/PROVENANCE.md`). The PlantUML engine is not part of Studio: install
+it with `php scripts/install-engines.php plantuml` (see `docs/engines.md`). Without it,
+stored previews and the source are shown, but diagrams are not rendered, and the status
+report says so.
 
 - Diagram type `uml`; notation plugin `uml` (text, `.puml`). Any PlantUML diagram that
   starts with `@start…` and ends with the matching `@end…` is accepted.

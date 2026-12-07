@@ -1,7 +1,8 @@
 /**
  * @file
  * UML notation for the Divengine modeler: PlantUML source in CodeMirror,
- * rendered in the browser by the vendored @plantuml/core engine.
+ * rendered in the browser by the @plantuml/core engine, which is installed
+ * separately from Studio (docs/engines.md).
  *
  * The SVG is regenerated on every change, so element links are bindings from
  * a semantic key to {entity, label}, applied after each render to the one
@@ -24,6 +25,9 @@
   let enginePromise = null;
 
   function loadEngine(url) {
+    if (!url) {
+      return Promise.reject(new Error(Drupal.t('The PlantUML engine is not installed on this site, so UML diagrams cannot be edited or rendered. An administrator can install it; see the status report.')));
+    }
     if (!enginePromise) {
       enginePromise = import(url).then((engine) => {
         if (typeof engine.renderToString !== 'function') {

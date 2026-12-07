@@ -1,0 +1,54 @@
+{
+  "_comment": "Diagram engines that Studio does not distribute. scripts/install-engines.php installs them into web/libraries/<id>/ from these exact npm tarballs, verified by their npm integrity and by the SHA-256 of every file. See docs/engines.md.",
+  "plantuml": {
+    "label": "PlantUML browser engine",
+    "package": "@plantuml/core",
+    "version": "1.2026.8",
+    "tarball": "https://registry.npmjs.org/@plantuml/core/-/core-1.2026.8.tgz",
+    "integrity": "sha512-md2wGuaIJnAq1yKkedSpQE68cLsvZvctwzWHkDAnC3DTVLe/MSd/2vr4ETwr6jtc1av8cdxCohFuW4VGejMHyw==",
+    "used_by": "divengine_modeler_uml",
+    "library": "divengine_modeler_uml/plantuml",
+    "library_js": ["viz-global.js", "themes.js"],
+    "library_css": [],
+    "files": {
+      "plantuml.js": {"from": "package/plantuml.js", "sha256": "ade8f15ed7f2a3225814332d3ac6d05bc7ebdbbec8630512cc7cf678bc0c4d52"},
+      "viz-global.js": {"from": "package/viz-global.js", "sha256": "fc6ca2de83dd4e3fca967d5214122777890a5cd1ab101115a1f716fc84e6dc5e"},
+      "themes.js": {"from": "package/themes.js", "sha256": "d6f508704b276b66631cfff05291de3013ab7807972b7cb2b77a14d4beab2c2d"},
+      "LICENSE": {"from": "package/LICENSE", "sha256": "b0475db7325c48eede0eee5e44aea92dad28c755aed4484a6cdde99cedea9446"}
+    },
+    "licenses": "PlantUML: MIT (package LICENSE). viz-global.js contains Viz.js 3.24.0 (MIT) with Graphviz 14.1.1 (EPL-1.0) and Expat (MIT) in object code form. plantuml.js contains Smetana, PlantUML's port of the Graphviz dot layout, whose upstream sources carry Graphviz EPL-1.0 notices. Compatibility with GPL-3.0-or-later is not determined.",
+    "sources": [
+      "https://github.com/plantuml/plantuml",
+      "https://github.com/mdaines/viz-js",
+      "https://gitlab.com/graphviz/graphviz/-/tree/14.1.1",
+      "https://github.com/libexpat/libexpat"
+    ]
+  },
+  "bpmn-js": {
+    "label": "bpmn-js modeler",
+    "package": "bpmn-js",
+    "version": "18.30.1",
+    "tarball": "https://registry.npmjs.org/bpmn-js/-/bpmn-js-18.30.1.tgz",
+    "integrity": "sha512-xQawvly/8bL9fIW14+RpYh2w+8eFUXDSgiCi/+YjBk3IxT3ZUIiDPZbDhDZjZqNuHSTeZ4J/n3vWjSYh+Y3eXQ==",
+    "used_by": "divengine_modeler_bpmn",
+    "library": "divengine_modeler_bpmn/bpmn-js",
+    "library_js": ["bpmn-modeler.production.min.js"],
+    "library_css": ["assets/diagram-js.css", "assets/bpmn-js.css", "assets/bpmn-font/css/bpmn.css"],
+    "files": {
+      "bpmn-modeler.production.min.js": {"from": "package/dist/bpmn-modeler.production.min.js", "sha256": "f90241a8fb2b053f042595fb54ad59087ebe614c87df76ed03b804b6865d5e82"},
+      "assets/diagram-js.css": {"from": "package/dist/assets/diagram-js.css", "sha256": "e9720ec16fede8f088cbe0806e6f0ba604ab25e9c8f8c0aedeaa5a70d80abe54"},
+      "assets/bpmn-js.css": {"from": "package/dist/assets/bpmn-js.css", "sha256": "a1add5dca479c779a54adda507f26796f4d61a5ae15f6cc14a1b017ff65b4015"},
+      "assets/bpmn-font/css/bpmn.css": {"from": "package/dist/assets/bpmn-font/css/bpmn.css", "sha256": "fc426b4a5586e4b99149fa3232afc03302cb1d44cb307b7bae7e6c62e59d8016"},
+      "assets/bpmn-font/font/bpmn.eot": {"from": "package/dist/assets/bpmn-font/font/bpmn.eot", "sha256": "3c6a141e80cda5dfc973e1fffc97359af45bb0bee5f9649e0326adc115cca48d"},
+      "assets/bpmn-font/font/bpmn.svg": {"from": "package/dist/assets/bpmn-font/font/bpmn.svg", "sha256": "7ceeb3c3934d47d9c42a2848372533c367c9d651af7a8ccf23f39727f2c897f7"},
+      "assets/bpmn-font/font/bpmn.ttf": {"from": "package/dist/assets/bpmn-font/font/bpmn.ttf", "sha256": "dc0ed1bbe9a4ec02aefc12d63948caa3896f61928c676bf3724ad13b3ed4a8be"},
+      "assets/bpmn-font/font/bpmn.woff": {"from": "package/dist/assets/bpmn-font/font/bpmn.woff", "sha256": "47230fa23929798dd5ec8b4a59bf23f96024804572b36c7db4888af6723d7e76"},
+      "assets/bpmn-font/font/bpmn.woff2": {"from": "package/dist/assets/bpmn-font/font/bpmn.woff2", "sha256": "3cb77a7fa2461bb23b2e1af4cc70133fe1e3377ca73ff827394439b6b9335848"},
+      "LICENSE": {"from": "package/LICENSE", "sha256": "5788cf8bd61481776cee1c943595525499a1355c045e9244f92e6c8092c06770"}
+    },
+    "licenses": "bpmn.io license: MIT with a clause that the bpmn.io watermark shown in rendered diagrams must not be removed or changed and must stay fully visible. Compatibility with GPL-3.0-or-later is not determined.",
+    "sources": [
+      "https://github.com/bpmn-io/bpmn-js"
+    ]
+  }
+}

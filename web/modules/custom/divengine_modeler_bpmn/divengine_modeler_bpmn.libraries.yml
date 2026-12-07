@@ -1,16 +1,12 @@
+# bpmn-js is not distributed with Studio: scripts/install-engines.php installs it
+# into web/libraries/bpmn-js, and divengine_modeler adds its files here when it
+# is installed (EngineHooks::libraryInfoAlter). See docs/engines.md.
 bpmn-js:
   version: 18.30.1
   license:
-    name: bpmn.io
+    name: bpmn.io license (MIT with a watermark clause); not distributed with Studio
     url: https://bpmn.io/license/
-    gpl-compatible: true
-  js:
-    js/vendor/bpmn-js/bpmn-modeler.production.min.js: { minified: true, preprocess: false }
-  css:
-    component:
-      js/vendor/bpmn-js/assets/diagram-js.css: {}
-      js/vendor/bpmn-js/assets/bpmn-js.css: {}
-      js/vendor/bpmn-js/assets/bpmn-font/css/bpmn.css: {}
+    gpl-compatible: false
 
 editor:
   version: VERSION
