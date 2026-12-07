@@ -52,7 +52,8 @@ class UmlNotationTest extends KernelTestBase {
     $diagram = Diagram::create(['type' => 'uml', 'label' => 'Ordering']);
     $diagram->save();
     $this->assertSame($notation->defaultSource(), $diagram->getSource());
-    $this->assertStringEndsWith('plantuml.js?v=1.2026.8', $notation->clientSettings($diagram)['engineUrl']);
+    // Where the engine URL comes from is covered by EngineTest.
+    $this->assertArrayHasKey('engineUrl', $notation->clientSettings($diagram));
   }
 
   public function testOtherPlantUmlDiagramsAreAccepted(): void {

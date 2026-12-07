@@ -86,6 +86,12 @@ is planned as `0.1.0-alpha1`, with its functional scope frozen to what is listed
 
 ### Changed
 
+- The PlantUML and bpmn-js diagram engines are no longer part of the repository (#89).
+  Their licenses (Graphviz code under EPL-1.0 inside PlantUML, and the bpmn.io watermark
+  clause) have not been determined compatible with GPL-3.0-or-later. Sites that use UML
+  or BPMN diagrams install them with `php scripts/install-engines.php`, which downloads
+  the pinned npm packages and verifies every file; see `docs/engines.md`. Without them,
+  stored diagram previews are still shown, and the status report says what to install.
 - Taking part in a Development is separate from managing it (#84, ADR-0021). Members add
   records, but only the creator, the Responsible and Process Managers edit the Development
   (details, members, Responsible) and its phases, iterations, milestones, role assignments
@@ -165,6 +171,7 @@ Existing sites are updated with:
 
 ```bash
 composer install
+php scripts/install-engines.php            # if UML or BPMN diagrams are used
 vendor/bin/drush updatedb --yes
 vendor/bin/drush recipe $PWD/recipes/divengine_studio_base
 vendor/bin/drush recipe $PWD/recipes/divengine_studio_mcp   # if MCP is installed
@@ -201,6 +208,9 @@ Do not re-apply `recipes/divengine_studio` to an existing site (ADR-0015).
 The functional scope of `0.1.0-alpha1` is frozen; the items below are known and are not
 fixed in it.
 
+- **Diagram engines.** UML and BPMN diagrams need engines that Studio does not include
+  (`docs/engines.md`). Operators who serve them to other people should assess the
+  engines' licenses for their case; it is not resolved by Studio (#89).
 - **Alpha quality.** There is no published release and no compatibility promise between
   commits on `main` yet.
 - Only PHP 8.4 and PostgreSQL 16 or later are tested. PHP 8.3 is accepted by Drupal

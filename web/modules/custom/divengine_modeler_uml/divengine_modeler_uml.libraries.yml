@@ -1,12 +1,13 @@
+# PlantUML is not distributed with Studio: scripts/install-engines.php installs it
+# into web/libraries/plantuml, and divengine_modeler adds its files here when it
+# is installed (EngineHooks::libraryInfoAlter). plantuml.js itself is imported
+# by uml-notation.js. See docs/engines.md.
 plantuml:
   version: 1.2026.8
   license:
-    name: MIT
-    url: https://opensource.org/license/mit/
-    gpl-compatible: true
-  js:
-    js/vendor/plantuml/viz-global.js: { minified: true, preprocess: false }
-    js/vendor/plantuml/themes.js: { minified: true, preprocess: false }
+    name: MIT (PlantUML) with Graphviz-derived code under EPL-1.0; not distributed with Studio
+    url: https://plantuml.com/license
+    gpl-compatible: false
 
 codemirror:
   version: 6.0.2

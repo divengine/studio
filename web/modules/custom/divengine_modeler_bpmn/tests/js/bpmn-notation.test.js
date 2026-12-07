@@ -1,4 +1,5 @@
-// Mounts the BPMN editor on the vendored bpmn-js modeler in jsdom and checks
+// Mounts the BPMN editor on the separately installed bpmn-js modeler (run
+// `php scripts/install-engines.php bpmn-js` first) in jsdom and checks
 // element linking, the exported SVG and the off-screen preview.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 
 const moduleDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const engineDir = path.resolve(process.env.STUDIO_ENGINES_DIR || path.resolve(moduleDir, '../../../libraries'), 'bpmn-js');
 const dom = new JSDOM('<!doctype html><html><body><div id="canvas"></div></body></html>', {
   url: 'http://localhost/',
   pretendToBeVisual: true,
@@ -43,7 +45,7 @@ w.Drupal = {
   formatPlural: (count, one, many) => (count === 1 ? one : many.replace('@count', count)),
   divengineModeler: { registerNotation: (id, implementation) => { notations[id] = implementation; } },
 };
-w.eval(fs.readFileSync(`${moduleDir}/js/vendor/bpmn-js/bpmn-modeler.production.min.js`, 'utf8'));
+w.eval(fs.readFileSync(`${engineDir}/bpmn-modeler.production.min.js`, 'utf8'));
 w.eval(fs.readFileSync(`${moduleDir}/js/bpmn-notation.js`, 'utf8'));
 
 const source = `<?xml version="1.0" encoding="UTF-8"?>
@@ -69,6 +71,15 @@ async function mount(picks = []) {
 }
 
 const tick = () => new Promise((resolve) => { setTimeout(resolve, 20); });
+
+test('a site without the engine reports it instead of mounting', async () => {
+  const bare = new JSDOM('<!doctype html><html><body><div id="canvas"></div></body></html>', { runScripts: 'outside-only' }).window;
+  const registered = {};
+  bare.Drupal = { t: w.Drupal.t, divengineModeler: { registerNotation: (id, implementation) => { registered[id] = implementation; } } };
+  bare.eval(fs.readFileSync(`${moduleDir}/js/bpmn-notation.js`, 'utf8'));
+  await assert.rejects(registered.bpmn.mount(bare.document.getElementById('canvas'), { source, bindings: {}, settings: {} }), /BPMN engine is not installed/);
+  await assert.rejects(registered.bpmn.renderPreview({ source }), /BPMN engine is not installed/);
+});
 
 test('the bpmn.io watermark stays visible', async () => {
   const { editor } = await mount();

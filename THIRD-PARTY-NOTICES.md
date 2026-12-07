@@ -7,7 +7,8 @@ packages are **not** part of this repository: `composer install` downloads them,
 under its own license.
 
 Audit of 2026-11-02 (#89). Every vendored file was compared byte for byte with the file
-in the upstream npm package of the stated version and found identical.
+in the upstream npm package of the stated version and found identical. Since 2026-12 the
+PlantUML and bpmn-js engines are no longer vendored (see below).
 
 ## Bundled browser libraries
 
@@ -15,11 +16,6 @@ in the upstream npm package of the stated version and found identical.
 |---|---|---|---|---|
 | highlight.js | 11.11.1 | `web/modules/custom/divengine_source/js/vendor/highlightjs/` | BSD-3-Clause | Compatible |
 | CodeMirror 6 (15 bundled packages) | 6.0.2 | `web/modules/custom/divengine_modeler_uml/js/vendor/codemirror/` | MIT (`LICENSES.txt`) | Compatible |
-| PlantUML (`@plantuml/core`) | 1.2026.8 | `web/modules/custom/divengine_modeler_uml/js/vendor/plantuml/` | MIT | Compatible |
-| Viz.js, inside PlantUML's `viz-global.js` | 3.24.0 | same | MIT | Compatible |
-| Graphviz, object code inside `viz-global.js` | 14.1.1 | same | EPL-1.0 | **Not determined** |
-| Expat, object code inside `viz-global.js` | — | same | MIT | Compatible |
-| bpmn-js | 18.30.1 | `web/modules/custom/divengine_modeler_bpmn/js/vendor/bpmn-js/` | bpmn.io license (MIT with a watermark clause) | **Not determined** |
 | elkjs | 0.12.0 | `web/modules/custom/divengine_database/js/vendor/elkjs/` | EPL-2.0 OR GPL-3.0-or-later | Compatible (GPL-3.0-or-later option) |
 | JointJS (`@joint/core`) | 4.3.3 | `web/modules/custom/divengine_database/js/vendor/jointjs/` | MPL-2.0 | Compatible (MPL-2.0 section 3.3) |
 | OWL (`@odoo/owl`) | 2.8.3 | `web/modules/custom/divengine_database/js/vendor/owl/` | LGPL-3.0-only | Compatible |
@@ -29,18 +25,26 @@ tarball, integrity hash and the files taken from it.
 
 "Compatible" records the license terms and the reason above. It is not legal advice.
 
-## Open questions
+## Diagram engines (not distributed here)
 
-These items are **unresolved** and block a release until the maintainer decides them
-(#89):
+PlantUML and bpmn-js, the engines of the UML and BPMN notations, are **not** part of this
+repository or its releases. Whether their licenses are compatible with distributing them
+with Studio under GPL-3.0-or-later has not been determined (#89). A site operator who
+wants those notations installs them separately with `scripts/install-engines.php`, which
+verifies each file against `web/modules/custom/divengine_modeler/engines.json`; see
+[docs/engines.md](docs/engines.md).
 
-- **Graphviz (EPL-1.0).** EPL-1.0 is generally regarded as incompatible with the GPL and
-  has no secondary-license clause. Upstream ships `viz-global.js` without the EPL-1.0 text
-  or a Graphviz source offer. Graphviz source: <https://gitlab.com/graphviz/graphviz>.
-- **bpmn-js watermark clause.** The license requires that the code displaying the
-  bpmn.io watermark is not removed or changed and that the watermark stays visible. It has
-  not been determined whether this is an acceptable attribution term under GPL-3.0
-  section 7(b).
+| Engine | Version | Installed to | License | Notes |
+|---|---|---|---|---|
+| PlantUML (`@plantuml/core`) | 1.2026.8 | `web/libraries/plantuml/` | MIT | `plantuml.js` contains Smetana, PlantUML's port of the Graphviz `dot` layout; its upstream sources carry Graphviz's EPL-1.0 notices. |
+| Viz.js, inside PlantUML's `viz-global.js` | 3.24.0 | same | MIT | Contains Graphviz 14.1.1 (EPL-1.0) and Expat (MIT) in object code form, without the EPL-1.0 text or a source offer. Graphviz source: <https://gitlab.com/graphviz/graphviz>. |
+| bpmn-js | 18.30.1 | `web/libraries/bpmn-js/` | bpmn.io license | MIT with a clause that the bpmn.io watermark must not be removed or changed and must stay fully visible. |
+
+Open questions, for operators who serve these engines to other people: whether serving
+them in the same page as Studio's GPL code is a distribution with obligations, such as
+the source availability EPL-1.0 requires for Graphviz object code, and whether the
+watermark clause is an acceptable attribution term under GPL-3.0 section 7(b). They are
+not resolved here and are not legal advice.
 
 ## Composer dependencies (not distributed here)
 

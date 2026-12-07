@@ -127,6 +127,12 @@ The platform finds notations through the plugin manager and never names them.
 
 - Engines are vendored as built bundles under each module's `js/vendor/<engine>/`, with
   their LICENSE file and a provenance note (upstream, version or commit).
+  **Amended (2026-12, #89):** an engine whose license has not been determined compatible
+  with GPL-3.0-or-later is not vendored. It is pinned in
+  `web/modules/custom/divengine_modeler/engines.json` and installed by the site operator
+  with `scripts/install-engines.php` into `web/libraries/<engine>/`, verified file by
+  file; the notation reports when it is missing (`docs/engines.md`). PlantUML and bpmn-js
+  are installed this way.
 - The bpmn.io watermark stays visible in bpmn-js, dmn-js and cmmn-js editors.
 - No CDN: the platform must work offline and behind firewalls.
 
