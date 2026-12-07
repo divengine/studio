@@ -56,10 +56,10 @@ BPMN and UML are built together so the platform is proven on both notation famil
 - `divengine_modeler`: `diagram` entity and `diagram_type`, `ModelerNotation` plugin type,
   save controller, safe SVG preview route, link index, backlinks block, entity picker
   dialog, shared editor helpers, moderation workflow.
-- `divengine_modeler_bpmn` as the reference notation: vendored bpmn-js, editor, moddle
+- `divengine_modeler_bpmn` as the reference notation: bpmn-js (vendored then; installed separately since #89), editor, moddle
   extension for `divengine:entity`, off-screen preview renderer, link extractor.
-- `divengine_modeler_uml` as the reference text notation: vendored `@plantuml/core`
-  (browser engine, files kept byte-identical to upstream) and CodeMirror, split editor,
+- `divengine_modeler_uml` as the reference text notation: `@plantuml/core`
+  (browser engine, files kept byte-identical to upstream; vendored then, installed separately since #89) and CodeMirror, split editor,
   source safety checks (no external includes), semantic-key element bindings, link
   extractor.
 - Kernel tests: source validation, link extraction, index rebuild, SVG safety, access.

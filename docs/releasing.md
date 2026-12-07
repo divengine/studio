@@ -54,13 +54,13 @@ Each release states in its notes the versions it was tested with. For the curren
 
 | Component | Policy | Current |
 |---|---|---|
-| Drupal core | One Drupal 11 minor per release line, the one locked in `composer.lock`. Moving to a new core minor is a MINOR or PATCH release (PATCH when it is a security update). Drupal 12 will be a new MAJOR. | 11.4.10 |
+| Drupal core | One Drupal 11 minor per release line, the one locked in `composer.lock`. Moving to a new core minor is a MINOR or PATCH release (PATCH when it is a security update). Drupal 12 will be a new MAJOR. | 11.4.14 |
 | PHP | The tested version is supported; the minimum is Drupal core's. | 8.4 tested; 8.3 accepted by core, not tested |
 | PostgreSQL | The minimum Drupal core accepts, with `pg_trgm`. Other databases are not supported. | 16 or later |
 | Drush, Composer | The versions locked in `composer.lock`; Composer 2. | Drush 13.8.0 |
 | Installation profile | `divengine_studio_installer` is the way to install new sites, through the web installer or `drush site:install`. | |
 | Recipes | `recipes/divengine_studio` is for new sites only. `recipes/divengine_studio_base` is applied to existing Drupal 11 sites that have what the Standard recipe or profile provides, and re-applied on every update (ADR-0015). | |
-| MCP integration | Optional. `recipes/divengine_studio_mcp` and the `drupal/mcp`, `drupal/jsonapi_schema` and `drupal/simple_oauth` versions in `composer.lock`. Clients read as the person who authorizes them (OAuth) or as a read-only service account (token). People with the explicit MCP writer role can also write engineering records and administrator-enabled content bundles (ADR-0019, ADR-0020); MCP never approves. Sites without it are fully supported. | drupal/mcp 1.2.3 |
+| MCP integration | Optional. `recipes/divengine_studio_mcp` and the `drupal/mcp`, `drupal/jsonapi_schema` and `drupal/simple_oauth` versions in `composer.lock`. Clients read as the person who authorizes them (OAuth) or as a read-only service account (token). People with the explicit MCP writer role can also write engineering records and administrator-enabled content bundles (ADR-0019, ADR-0020); MCP never approves. Sites without it are fully supported. | drupal/mcp 1.2.3, simple_oauth 6.1.4 |
 
 ### Upgrade support boundaries
 

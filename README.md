@@ -233,6 +233,27 @@ studio.example.com {
 Adapt socket paths and host names to your server, then check that a request for
 `/sites/default/settings.php`, `/core/core.services.yml` or `/composer.json` returns 403.
 
+**After installing**, block the installer so that nobody can reach it again. Drupal's
+security team recommends this for every site, because some installer vulnerabilities do
+not need the site to be uninstalled. Match the path without regard to case and with any
+number of slashes:
+
+```caddyfile
+@installer path_regexp (?i)^/+core/+install\.php
+respond @installer 404
+```
+
+```nginx
+location ~* ^/+core/+install\.php { return 404; }
+```
+
+```apache
+RewriteRule ^core/+install\.php - [R=404,NC,L]
+```
+
+Remove the rule only for the time of a new installation, then check that
+`/core/install.php` returns 404.
+
 ### Test management
 
 People get the roles **QA User** (read plans and their own runs), **QA Tester** (execute

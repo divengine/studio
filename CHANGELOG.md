@@ -158,7 +158,8 @@ is planned as `0.1.0-alpha1`, with its functional scope frozen to what is listed
   symfony/http-foundation, http-kernel, mailer, mime, routing and serializer to 7.4.24 or
   later, for their November 2026 advisories. Run `drush updatedb`: core 11.4.14 has an
   update that fixes sites left in an incomplete installation state. The Drupal Security
-  Team also recommends securing the installer on every site, as its advisories describe.
+  Team also recommends securing the installer on every site, as its advisories describe;
+  the README's web server section shows how for Caddy, nginx and Apache.
 - Knowledge article grants are built when the module is installed, also by the recipes and
   the installation profile, and `drush updatedb` builds them on sites installed before:
   until then, node listings were not filtered by Development. After the update,
