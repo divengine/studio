@@ -160,6 +160,12 @@ is planned as `0.1.0-alpha1`, with its functional scope frozen to what is listed
   update that fixes sites left in an incomplete installation state. The Drupal Security
   Team also recommends securing the installer on every site, as its advisories describe;
   the README's web server section shows how for Caddy, nginx and Apache.
+- Drupal core updated from 11.4.14 to 11.4.15 for SA-CORE-2026-020 (CVE-2026-154269), an
+  information disclosure in JSON:API that is being exploited. The MCP integration enables
+  JSON:API, so sites with it must update. JSON:API filters and sorts now respect access to
+  the entities they reach, and responses no longer list the resources left out for access
+  reasons. Symfony is updated to 7.4.27, Guzzle to 7.19.1, guzzlehttp/psr7 to 2.13.8,
+  lcobucci/jwt to 5.7.0 and composer/installers to 2.4.0 for their December 2026 advisories.
 - Knowledge article grants are built when the module is installed, also by the recipes and
   the installation profile, and `drush updatedb` builds them on sites installed before:
   until then, node listings were not filtered by Development. After the update,
