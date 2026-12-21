@@ -152,7 +152,24 @@ jobs:
           cat "$RUNNER_TEMP/php-server.log" >&2
           exit 1
       - name: PHPUnit ${{ matrix.suite }}
-        run: vendor/bin/phpunit -c phpunit.xml --testsuite ${{ matrix.suite }}
+        run: |
+          # Functional tests save the HTML of every page they visit, so a
+          # failure can be read after the run (sites/simpletest/browser_output).
+          if [ '${{ matrix.suite }}' = functional ]; then
+            export BROWSERTEST_OUTPUT_FILE="$RUNNER_TEMP/browser-output.txt"
+          fi
+          vendor/bin/phpunit -c phpunit.xml --testsuite ${{ matrix.suite }}
+      - name: Keep the web server log and the visited pages
+        if: failure() && matrix.suite == 'functional'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: functional-failure-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/php-server.log
+            ${{ runner.temp }}/browser-output.txt
+            web/sites/simpletest/browser_output/
+          retention-days: 14
+          if-no-files-found: ignore
 
   install-paths:
     name: install paths
