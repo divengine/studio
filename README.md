@@ -63,6 +63,7 @@ Divengine Studio is a complete distribution: install it as it is, then customize
 | `git` | Used by Code Source to index repositories. |
 | Private file system | Test evidence, attachments and the MCP token are private files. Set `$settings['file_private_path']` to a directory outside the web root **before installing**. |
 | Composer 2 | To install Drupal core, contributed modules and `vendor/`. |
+| Outgoing e-mail | Password recovery, account e-mails and update notifications are sent by e-mail. Drupal hands them to PHP's `mail()`, which needs a working `sendmail`. See [Outgoing e-mail](#outgoing-e-mail). |
 
 ### Install with the web installer (recommended)
 
@@ -253,6 +254,32 @@ RewriteRule ^core/+install\.php - [R=404,NC,L]
 
 Remove the rule only for the time of a new installation, then check that
 `/core/install.php` returns 404.
+
+### Outgoing e-mail
+
+Studio sends e-mail for password recovery, account notifications and, through Drupal's
+Update Manager, available updates. Drupal passes each message to PHP's `mail()`, which
+runs the program set in PHP's `sendmail_path`, usually `/usr/sbin/sendmail`. On a server
+without one, every message fails. **Reports → Recent log messages** then shows "Error
+sending email", and the Update Manager tries again on every cron run.
+
+To send e-mail, install a relay that provides `sendmail` and forwards to your mail
+provider's SMTP server, for example `msmtp` with `msmtp-mta`. Keep the SMTP credentials
+in the relay's configuration file on the server, readable only by the user PHP runs as.
+Many cloud providers block outgoing port 25, so use the provider's submission port, 587.
+
+Until e-mail works:
+
+- Clear the addresses under **Reports → Available updates → Settings** so that cron
+  stops trying. Without a browser:
+
+  ```bash
+  vendor/bin/drush php:eval '\Drupal::configFactory()->getEditable("update.settings")->set("notification.emails", [])->save();'
+  ```
+
+  Check for security advisories in another way, for example with `composer audit`.
+- People cannot reset a forgotten password themselves. An administrator can give them a
+  one-time login link with `vendor/bin/drush user:login --name=<username>`.
 
 ### Test management
 
