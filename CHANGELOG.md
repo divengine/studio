@@ -166,6 +166,9 @@ is planned as `0.1.0-alpha1`, with its functional scope frozen to what is listed
   the entities they reach, and responses no longer list the resources left out for access
   reasons. Symfony is updated to 7.4.27, Guzzle to 7.19.1, guzzlehttp/psr7 to 2.13.8,
   lcobucci/jwt to 5.7.0 and composer/installers to 2.4.0 for their December 2026 advisories.
+- Twig updated from 3.31.1 to 3.32.1 for CVE-2026-156285, CVE-2026-156286,
+  CVE-2026-156287 and CVE-2026-156288. The most severe, rated high, is a sandbox bypass when
+  renders that use the sandbox interleave. Drupal renders every template in a sandbox.
 - Knowledge article grants are built when the module is installed, also by the recipes and
   the installation profile, and `drush updatedb` builds them on sites installed before:
   until then, node listings were not filtered by Development. After the update,
