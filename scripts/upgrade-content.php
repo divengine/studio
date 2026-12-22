@@ -64,8 +64,63 @@ $run_executions = static fn (string $run_id): int => (int) $etm->getStorage('qa_
 
 if ($mode === 'seed') {
   $created = [];
-  $make = static function (string $type, array $values) use ($etm, &$created): ContentEntityInterface {
+  // Required fields the values below leave empty (they differ between
+  // releases and artifact types) get a plain value of their type.
+  $fill_required = static function (ContentEntityInterface $entity): void {
+    foreach ($entity->getFieldDefinitions() as $field_name => $definition) {
+      if (!$definition->isRequired() || $definition->isComputed() || $definition->isReadOnly() || !$entity->get($field_name)->isEmpty()) {
+        continue;
+      }
+      $value = match ($definition->getType()) {
+        'string', 'string_long', 'text', 'text_long', 'text_with_summary' => 'Upgrade check value',
+        'integer', 'decimal', 'float' => 1,
+        'boolean' => 1,
+        'list_string', 'list_integer' => array_key_first($definition->getFieldStorageDefinition()->getSetting('allowed_values') ?? []),
+        default => NULL,
+      };
+      if ($value !== NULL) {
+        $entity->set($field_name, $value);
+      }
+    }
+  };
+  // Moderated records are moved to a published state through the
+  // transitions of their workflow, one saved revision per step.
+  $publish = static function (ContentEntityInterface $entity): void {
+    $moderation = \Drupal::service('content_moderation.moderation_information');
+    if (!$moderation->isModeratedEntity($entity)) {
+      return;
+    }
+    $type = $moderation->getWorkflowForEntity($entity)->getTypePlugin();
+    $start = $entity->get('moderation_state')->value;
+    $paths = [$start => []];
+    $queue = [$start];
+    $target = NULL;
+    while ($queue && $target === NULL) {
+      $state = array_shift($queue);
+      foreach ($type->getTransitionsForState($state) as $transition) {
+        $to = $transition->to()->id();
+        if (!isset($paths[$to])) {
+          $paths[$to] = [...$paths[$state], $to];
+          $queue[] = $to;
+          if ($transition->to()->isPublishedState()) {
+            $target = $to;
+            break;
+          }
+        }
+      }
+    }
+    if ($target === NULL) {
+      throw new \RuntimeException("No published state can be reached for {$entity->getEntityTypeId()} {$entity->id()}.");
+    }
+    foreach ($paths[$target] as $state) {
+      $entity->set('moderation_state', $state);
+      $entity->setNewRevision();
+      $entity->save();
+    }
+  };
+  $make = static function (string $type, array $values) use ($etm, &$created, $fill_required): ContentEntityInterface {
     $entity = $etm->getStorage($type)->create($values);
+    $fill_required($entity);
     $violations = $entity->validate();
     if (count($violations) > 0) {
       $messages = [];
@@ -87,13 +142,12 @@ if ($mode === 'seed') {
     'date_start' => '2026-11-02',
     'date_end' => '2026-11-27',
   ]);
-  $requirement = $make('artifact', ['type' => 'requirement', 'title' => 'Customers can place an order', 'development' => $development->id(), 'moderation_state' => 'published']);
-  $risk = $make('artifact', ['type' => 'risk', 'title' => 'Stock runs out during checkout', 'development' => $development->id(), 'moderation_state' => 'published']);
-  // A second revision, so the baseline holds a revision that is not the
-  // first one.
-  $requirement->setTitle('Customers can place and pay an order');
-  $requirement->setNewRevision();
-  $requirement->save();
+  // Publishing goes through several revisions, so the baseline holds a
+  // revision that is not the first one.
+  $requirement = $make('artifact', ['type' => 'requirement', 'title' => 'Customers can place an order', 'development' => $development->id()]);
+  $publish($requirement);
+  $risk = $make('artifact', ['type' => 'risk', 'title' => 'Stock runs out during checkout', 'development' => $development->id()]);
+  $publish($risk);
   $trace = $make('trace_link', [
     'source_entity_type' => 'artifact',
     'source_entity_id' => $risk->id(),
