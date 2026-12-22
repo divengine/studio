@@ -140,8 +140,8 @@ issue; a failed step stops the release.
    with revisions, a trace link, a diagram, a QA plan, case and run, a project with a task
    and a knowledge article. After the update, the script checks that every record still
    loads with the same label, revision and keys, is viewable by the administrator and
-   renders without errors, that the baseline and the QA run keep their items, and that no database update
-   is pending. CI runs this path on every pull request.
+   renders without errors, that the baseline and the QA run keep their items, and that no
+   database update is pending. CI runs this path on every pull request.
 
    Then, by hand, look at the updated content in a browser as a team member who is not an
    administrator, and check that each person still sees only what they should. The
