@@ -13,8 +13,13 @@
 #                       recipes/divengine_studio and recipes/divengine_studio_mcp.
 #                       It is then updated with this checkout as the README
 #                       describes: updatedb, cache:rebuild, divengine_studio_base
-#                       and divengine_studio_mcp. Not run by default: it needs
-#                       a second `composer install` (network or Composer cache).
+#                       and divengine_studio_mcp. Before the update the earlier
+#                       code creates representative content (scripts/
+#                       upgrade-content.php seed); after it every record must
+#                       still load, keep its revision and keys, and render,
+#                       and no database update may be left pending.
+#                       Not run by default: it needs a second
+#                       `composer install` (network or Composer cache).
 #
 # Each database is named studio_installcheck_<path>_<random>, created for
 # the run and dropped afterwards; no existing database is reset or reused.
@@ -135,7 +140,9 @@ PHP
       expect_mcp=1
       (cd "$web" && "${site_install[@]:0:4}" standard "${site_install[@]:4}" \
         && DRUPAL_DEV_SITE_PATH="sites/$SITE" "$drush" -l "$SITE" recipe ../recipes/divengine_studio \
-        && DRUPAL_DEV_SITE_PATH="sites/$SITE" "$drush" -l "$SITE" recipe ../recipes/divengine_studio_mcp) >>"$log" 2>&1 \
+        && DRUPAL_DEV_SITE_PATH="sites/$SITE" "$drush" -l "$SITE" recipe ../recipes/divengine_studio_mcp \
+        && echo "  creating representative content with the code of $from" \
+        && "$drush" -l "$SITE" php:script "$ROOT/scripts/upgrade-content.php" -- seed "$ROOT/private/$SITE/upgrade-content.json") >>"$log" 2>&1 \
       && rm -rf -- "${WEB:?}/sites/$SITE" && chmod u+w "$web/sites/$SITE" && mv "$web/sites/$SITE" "$WEB/sites/$SITE" \
       && echo "  updating with this checkout" \
       && (cd "$WEB" && "$DRUSH" -l "$SITE" updatedb -y \
@@ -148,6 +155,17 @@ PHP
 
   local failed=0
   (cd "$WEB" && "$DRUSH" -l "$SITE" php:script "$ROOT/scripts/install-check.php" -- "$expect_mcp" "$name") | tee -a "$log" | grep -q '^FAILED_CHECKS=0$' || failed=1
+  if [[ "$path" == upgrade ]]; then
+    (cd "$WEB" && "$DRUSH" -l "$SITE" php:script "$ROOT/scripts/upgrade-content.php" -- verify "$ROOT/private/$SITE/upgrade-content.json") 2>&1 | tee -a "$log" | grep -q '^FAILED_CHECKS=0$' || failed=1
+    local pending
+    pending="$(cd "$WEB" && "$DRUSH" -l "$SITE" updatedb:status --format=json 2>/dev/null || true)"
+    if [[ -z "$pending" || "$pending" == "[]" ]]; then
+      echo "  ✓ no database update is pending" >>"$log"
+    else
+      echo "  ✗ database updates are pending: $pending" >>"$log"
+      failed=1
+    fi
+  fi
   grep '^  [✓✗]' "$log"
   local errors
   errors="$(cd "$WEB" && "$DRUSH" -l "$SITE" core:requirements --severity=2 --format=json 2>/dev/null || true)"
