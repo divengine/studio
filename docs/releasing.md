@@ -135,19 +135,18 @@ issue; a failed step stops the release.
    STUDIO_UPGRADE_FROM=<previous tag or commit> STUDIO_INSTALLCHECK_SERVER=... scripts/check-install-paths.sh upgrade
    ```
 
-   It covers configuration and schema updates of an empty site. Then, by hand, in a
-   throw-away site and database: install the previous release, add representative content (a
-   Development with an iteration and a baseline, artifacts, trace links, a diagram, a QA
-   run, a project task), switch to the release commit and run the update steps above.
-   Then:
+   Before the update, the earlier code creates representative content with
+   `scripts/upgrade-content.php`: a Development with an iteration and a baseline, artifacts
+   with revisions, a trace link, a diagram, a QA plan, case and run, a project with a task
+   and a knowledge article. After the update, the script checks that every record still
+   loads with the same label, revision and keys, is viewable by the administrator and
+   renders without errors, that the baseline and the QA run keep their items, and that no
+   database update is pending. CI runs this path on every pull request.
 
-   ```bash
-   vendor/bin/drush updatedb:status            # nothing pending
-   vendor/bin/drush core:requirements --severity=2
-   vendor/bin/drush php:script scripts/install-check.php -- <0|1 for MCP> "<site name>"
-   ```
-
-   and check that the content is still there and accessible to the right people.
+   Then, by hand, look at the updated content in a browser as a team member who is not an
+   administrator, and check that each person still sees only what they should. The
+   script does not cover access for other roles or content specific to a release; add
+   such cases to it when a release changes them.
 8. **Security review.** Review the changes since the previous release for routes,
    permissions, access checks and queries, file handling, user input and output
    escaping, and configuration that grants permissions. Confirm that no reported
