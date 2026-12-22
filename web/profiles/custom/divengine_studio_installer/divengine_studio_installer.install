@@ -36,6 +36,9 @@ function divengine_studio_installer_install_tasks(array &$install_state): array 
       'type' => 'batch',
       'display' => _divengine_studio_installer_mcp_selected($install_state),
     ],
+    'divengine_studio_installer_cache_tables' => [
+      'display' => FALSE,
+    ],
     'divengine_studio_installer_next_steps' => [
       'display' => FALSE,
     ],
@@ -76,6 +79,32 @@ function divengine_studio_installer_apply_mcp(array &$install_state): array {
     return [];
   }
   return _divengine_studio_installer_recipe_batch('divengine_studio_mcp', (string) t('Installing the MCP integration'));
+}
+
+/**
+ * Installation task: creates the database cache tables.
+ *
+ * The installer caches in memory, so no cache table exists when it ends,
+ * and Core creates each one the first time a request writes to it. The
+ * request that finishes the installation keeps writing to the cache after
+ * it has sent its redirect, while the browser already asks for the next
+ * page in another PHP process. When both create the same table at once,
+ * Core's DatabaseBackend::ensureBinExists() sees the table the other
+ * process created, takes the failed write for a different error and
+ * rethrows it: the first page after installing fails with a 500. Creating
+ * every table here, in one request, leaves nothing to create concurrently.
+ * The tables of a bin that a site later moves to another backend stay
+ * empty.
+ */
+function divengine_studio_installer_cache_tables(array &$install_state): void {
+  $factory = \Drupal::service('cache.backend.database');
+  $cid = 'divengine_studio_installer:cache_tables';
+  foreach (array_unique(\Drupal::getContainer()->getParameter('cache_bins')) as $bin) {
+    // A first write creates the table of the bin.
+    $backend = $factory->get($bin);
+    $backend->set($cid, TRUE);
+    $backend->delete($cid);
+  }
 }
 
 /**

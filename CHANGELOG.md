@@ -118,6 +118,9 @@ is planned as `0.1.0-alpha1`, with its functional scope frozen to what is listed
 
 ### Fixed
 
+- The first page after installing through the browser could fail with an error 500 on
+  PostgreSQL: two requests created the same cache table at once. The installer now creates
+  the cache tables before it finishes.
 - MCP `engineering_update_artifact` can submit a decision or evidence for review with only
   the Draft and Submit for review transitions: access is checked on the revision as it
   was, and the transition by moderation validation (#83).
