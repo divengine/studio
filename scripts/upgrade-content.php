@@ -66,7 +66,21 @@ if ($mode === 'seed') {
   $created = [];
   // Required fields the values below leave empty (they differ between
   // releases and artifact types) get a plain value of their type.
-  $fill_required = static function (ContentEntityInterface $entity): void {
+  // The first existing record a required reference may point to, such as a
+  // QA environment or stage the recipes ship.
+  $first_target = static function ($definition) use ($etm): ?string {
+    $target_type = $definition->getSetting('target_type');
+    $storage = $etm->getStorage($target_type);
+    $query = $storage->getQuery()->accessCheck(FALSE)->range(0, 1);
+    $bundles = $definition->getSetting('handler_settings')['target_bundles'] ?? [];
+    $bundle_key = $etm->getDefinition($target_type)->getKey('bundle');
+    if ($bundles && $bundle_key) {
+      $query->condition($bundle_key, array_values($bundles), 'IN');
+    }
+    $ids = $query->execute();
+    return $ids ? (string) reset($ids) : NULL;
+  };
+  $fill_required = static function (ContentEntityInterface $entity) use ($first_target): void {
     foreach ($entity->getFieldDefinitions() as $field_name => $definition) {
       if (!$definition->isRequired() || $definition->isComputed() || $definition->isReadOnly() || !$entity->get($field_name)->isEmpty()) {
         continue;
@@ -76,6 +90,7 @@ if ($mode === 'seed') {
         'integer', 'decimal', 'float' => 1,
         'boolean' => 1,
         'list_string', 'list_integer' => array_key_first($definition->getFieldStorageDefinition()->getSetting('allowed_values') ?? []),
+        'entity_reference' => $first_target($definition),
         default => NULL,
       };
       if ($value !== NULL) {
