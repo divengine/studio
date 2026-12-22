@@ -16,7 +16,7 @@
 #                       and divengine_studio_mcp. Before the update the earlier
 #                       code creates representative content (scripts/
 #                       upgrade-content.php seed); after it every record must
-#                       still load, keep its revision and keys, and render,
+#                       still load, keep its revision and keys, and render without errors,
 #                       and no database update may be left pending.
 #                       Not run by default: it needs a second
 #                       `composer install` (network or Composer cache).

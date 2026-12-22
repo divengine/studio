@@ -14,7 +14,7 @@
  *
  * "verify" runs with this checkout, after the update. Every record in the
  * manifest must still load with the same label, revision and key facts, be
- * viewable by the administrator and render. Prints one line per check and
+ * viewable by the administrator and render without errors. Prints one line per check and
  * FAILED_CHECKS=<n> at the end.
  *
  * Only generic entity APIs are used, so the same file works on the earlier
@@ -211,11 +211,14 @@ foreach ($manifest['records'] as $before) {
   $checks["$name keeps its label, revision and keys"] = $describe($entity) === $before;
   $checks["$name is viewable by the administrator"] = $entity->access('view', $admin);
   try {
+    // Rendering must not fail. The output may be empty: trace links, for
+    // example, show no fields in their default view mode.
     $build = $etm->getViewBuilder($before['type'])->view($entity);
-    $checks["$name renders"] = trim((string) $renderer->renderInIsolation($build)) !== '';
+    $renderer->renderInIsolation($build);
+    $checks["$name renders without errors"] = TRUE;
   }
   catch (\Throwable $e) {
-    $checks["$name renders (" . get_class($e) . ': ' . $e->getMessage() . ')'] = FALSE;
+    $checks["$name renders without errors (" . get_class($e) . ': ' . $e->getMessage() . ')'] = FALSE;
   }
 }
 
