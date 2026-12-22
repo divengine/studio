@@ -174,7 +174,8 @@ if ($mode === 'seed') {
   $created[] = $baseline;
   $make('diagram', ['type' => 'uml', 'label' => 'Upgrade check: order model']);
   $plan = $make('qa_test_plan', ['name' => 'Upgrade check plan', 'development' => $development->id()]);
-  $make('qa_test_case', ['name' => 'Place an order', 'plan' => $plan->id(), 'development' => $development->id()]);
+  $suite = $make('qa_test_suite', ['name' => 'Ordering', 'plan' => $plan->id(), 'development' => $development->id()]);
+  $make('qa_test_case', ['name' => 'Place an order', 'plan' => $plan->id(), 'suite' => $suite->id(), 'development' => $development->id()]);
   $run = $make('qa_test_run', ['name' => 'Upgrade check run', 'plan' => $plan->id(), 'tester' => $admin->id(), 'development' => $development->id()]);
   $project = $make('project', ['name' => 'Upgrade check project', 'project_key' => 'UPG', 'uid' => $admin->id()]);
   $make('project_task', ['name' => 'Prepare the release', 'project' => $project->id()]);
