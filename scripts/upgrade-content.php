@@ -190,7 +190,7 @@ if ($mode === 'seed') {
   ];
   file_put_contents($manifest_path, json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
   echo 'Seeded ' . count($created) . " records.\n";
-  exit(0);
+  return;
 }
 
 $manifest = json_decode((string) file_get_contents($manifest_path), TRUE);
