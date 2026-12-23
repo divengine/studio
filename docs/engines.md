@@ -7,11 +7,12 @@ UML and BPMN diagrams are drawn in the browser by two third-party engines:
 | `plantuml` | `@plantuml/core` 1.2026.8 | `divengine_modeler_uml` | PlantUML is MIT. `viz-global.js` contains Viz.js (MIT) with **Graphviz 14.1.1 (EPL-1.0)** and Expat (MIT) in object code form. `plantuml.js` contains **Smetana**, PlantUML's port of the Graphviz `dot` layout, whose upstream sources carry Graphviz's EPL-1.0 notices. |
 | `bpmn-js` | `bpmn-js` 18.30.1 | `divengine_modeler_bpmn` | bpmn.io license: MIT plus a clause that the bpmn.io watermark shown in rendered diagrams must not be removed or changed and must stay fully visible. |
 
-**Divengine Studio does not include these engines.** Whether their licenses are
-compatible with distributing them together with Studio under GPL-3.0-or-later has not
-been determined (#89), so they are not part of the repository or of its releases. A site
-operator who wants UML or BPMN diagrams installs them separately, under their own
-licenses, with `scripts/install-engines.php`.
+**Divengine Studio does not include these engines.** They are not part of the
+repository or of its releases, by the maintainer's decision on #89: Studio does not
+distribute them, so whether their licenses are compatible with distributing them together
+with Studio under GPL-3.0-or-later is not decided here. A site operator who wants UML or
+BPMN diagrams installs them separately, under their own licenses, with
+`scripts/install-engines.php`.
 
 Everything else in Studio works without them, and so do the other diagram notations.
 
