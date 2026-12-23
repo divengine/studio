@@ -82,7 +82,9 @@ is planned as `0.1.0-alpha1`, with its functional scope frozen to what is listed
   placed in a Development given by code. Nothing is exposed until configured.
 
 - `THIRD-PARTY-NOTICES.md` and a `PROVENANCE.md` for every bundled browser library, with
-  the upstream package, integrity hash and license (#89).
+  the upstream package, integrity hash and license (#89). Every library the repository
+  distributes has a license compatible with GPL-3.0-or-later; the diagram engines are not
+  distributed.
 
 ### Changed
 
@@ -254,10 +256,6 @@ fixed in it.
   queries under `READ COMMITTED`, so a concurrent publication can produce a mixed-time
   set; a dependent record inserted while a Development is being deleted; trace integrity
   under every concurrent schedule; and anything written with direct SQL.
-- **Unresolved third-party licenses (#89):** Graphviz (EPL-1.0), shipped inside
-  PlantUML's `viz-global.js`, and the bpmn.io watermark clause of bpmn-js. Their
-  compatibility with GPL-3.0-or-later has not been determined. See
-  `THIRD-PARTY-NOTICES.md`.
 - Trace visibility checks grow with the size of the graph; scaling is to be measured
   in #17.
 - CodeDocs publisher permissions and documentation browser queries need bounds (#22).

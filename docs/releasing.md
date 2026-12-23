@@ -195,9 +195,10 @@ the decision can be made later.
   GPL-3.0-or-later, so it would have to be relicensed with the agreement of every
   copyright holder, or stay off Drupal.org.
 - **Third-party code.** Drupal.org repositories generally do not accept bundled
-  third-party libraries. Studio vendors its diagram, code browser and schema explorer
-  engines under `js/vendor/` so that nothing is loaded from a CDN. They would have to be
-  installed as Composer or asset-packagist libraries, or covered by an exception.
+  third-party libraries. Studio vendors its code highlighting, code editor and schema
+  explorer libraries under `js/vendor/` so that nothing is loaded from a CDN. They would
+  have to be installed as Composer or asset-packagist libraries, or covered by an
+  exception.
 - **Project structure.** The profile, the recipes and the modules would need Drupal.org
   projects with free machine names, and a decision whether the modules are separate
   projects or part of the profile project. The repository's root `composer.json`

@@ -28,10 +28,12 @@ tarball, integrity hash and the files taken from it.
 ## Diagram engines (not distributed here)
 
 PlantUML and bpmn-js, the engines of the UML and BPMN notations, are **not** part of this
-repository or its releases. Whether their licenses are compatible with distributing them
-with Studio under GPL-3.0-or-later has not been determined (#89). A site operator who
-wants those notations installs them separately with `scripts/install-engines.php`, which
-verifies each file against `web/modules/custom/divengine_modeler/engines.json`; see
+repository or its releases. This is the maintainer's decision on #89 (2026-12-23): Studio
+does not distribute them. Whether their licenses are compatible with distributing them
+together with Studio under GPL-3.0-or-later is therefore not a question for this
+repository, and it is not answered here. A site operator who wants those notations
+installs them separately, under their own licenses, with `scripts/install-engines.php`,
+which verifies each file against `web/modules/custom/divengine_modeler/engines.json`; see
 [docs/engines.md](docs/engines.md).
 
 | Engine | Version | Installed to | License | Notes |
